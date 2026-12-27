@@ -347,6 +347,8 @@ optional<uint8_t> HeliosKwlComponent::poll_register(uint8_t address) {
   temp[5] = checksum(temp.cbegin(), temp.cend());
   write_array(temp);
   flush();
+  read_array<DATAGRAM_SIZE>();  // eigenes Echo verwerfen
+  } while (read() != temp[5] && retry-- > 0);
 
   // Read
   if (const auto response = read_array<DATAGRAM_SIZE>()) {
@@ -378,6 +380,8 @@ bool HeliosKwlComponent::set_value(uint8_t address, uint8_t value) {
     // Write
     write_array(temp);
     flush();
+    read_array<DATAGRAM_SIZE>();  // eigenes Echo verwerfen
+  }
   } while (read() != temp[5] && retry-- > 0);
 
   return retry >= 0;
