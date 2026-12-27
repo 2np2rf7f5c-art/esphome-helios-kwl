@@ -1,5 +1,5 @@
 #include "helios_kwl.h"
-
+#include "esphome/core/alloc_helpers.h"
 #include "esphome/core/helpers.h"
 #include "esphome/core/log.h"
 #include "fan/helios_kwl_fan.h"
